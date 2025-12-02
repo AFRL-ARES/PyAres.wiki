@@ -1,4 +1,4 @@
-# Welcome to the PyAres 
+# Welcome to PyAres 
 **PyAres** is the official Python library for **ARES OS**, designed to bridge the gap between labratory automation and accessible scientific research.
 
 PyAres enables developers and researchers to create **Planners**, **Analyzers**, and **Devices** using Python, fully integrating them into the ARES ecosystem without requiring knowledge of C# or modifications to the ARES Core.
