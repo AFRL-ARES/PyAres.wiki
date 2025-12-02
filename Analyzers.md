@@ -1,5 +1,5 @@
 # Creating Analyzers
-Analyzers are the eyes of your laboratory. They take raw data such as images from a camera or logs from a sensor and process them to determine the result of an experiment step.
+Analyzers are the eyes of your laboratory. They take raw data such as images from a camera or logs from a sensor and process them to determine the result of an experiment.
 
 ## The Core Concept
 An Analyzer sits in the loop to answer the question: "_Did this step work, and what was the result?_"
