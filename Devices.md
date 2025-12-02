@@ -1,7 +1,7 @@
 # Creating Devices
 Devices are the hands of your laboratory. In PyAres, a **Device** is a service that translates ARES commands (like "Set Temperature") into actual hardware instructions (like serial commands or USB signals).
 
-# The Core Concept
+## The Core Concept
 A Device Service in PyAres has three main responsibilities:
 1. **Execute Commands:** Perform actions when asked by ARES.
 2. **Report State:** Tell ARES what the hardware is currently doing (for logging).
@@ -12,7 +12,7 @@ A Device Service in PyAres has three main responsibilities:
 > <br></br>
 > PyAres maps the incoming data directly to your function arguments by name. If they do not match, the command will fail.
 
-# Key Classes
+## Key Classes
 `AresDeviceService`
 The main wrapper for your device.
 * `add_new_command(descriptor, callback)`: Registers a specific action (like `set_voltage`) and links it to a Python function.
@@ -24,7 +24,7 @@ Defines the "Contract" for a command. You must define:
 * **Input Schema:** What arguments the command needs (e.g., a number for voltage)
 * **Output Schema:** What data the command returns (e.g., a measured current)
 
-# Example Implementation
+## Example Implementation
 ```Python
 from PyAres import AresDeviceService, AresDataType, DeviceSchemaEntry, DeviceCommandDescriptor
 
