@@ -1,4 +1,4 @@
-# Quick Start: Building Your First Device
+# Building Your First Device
 In this guide, we will build a Virtual Hotplate. While not a physical device, it will be simulated to behave exactly like a real piece of hardware to ARES.
 
 By the end of this tutorial, you will have a running Python service that ARES can connect to.
