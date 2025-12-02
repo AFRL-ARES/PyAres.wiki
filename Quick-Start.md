@@ -101,8 +101,8 @@ python hotplate.py
 You should see a message indicating the service has started and is listening (devices default to the port number 7100, but this can be changed in your service constructor).
 
 ### Step 2: Register in ARES
-1. Open **ARES OS**
-    Need help installing ARES? Check out the install docs located here: *please remember to put the docs link here*
+1. Open **ARES OS** <br></br>
+    * Need help installing ARES? Check out the [ARES Launcher](https://github.com/AFRL-ARES/ARES-Launcher) for a streamlined install
 2. In the bottom left, open your settings menu with the gear icon, and navigate to ** Devices > Remote Devices **
 3. Click the plus button on the right side of the screen
 4. Give your device a name, and supply ARES the address it can expect to communicate with your device with (e.g. http://localhost:7100)
