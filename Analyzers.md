@@ -2,7 +2,7 @@
 Analyzers are the eyes of your laboratory. They take raw data such as images from a camera or logs from a sensor and process them to determine the result of an experiment.
 
 ## The Core Concept
-An Analyzer sits in the loop to answer the question: "_Did this step work, and what was the result?_"
+An Analyzer sits in the loop to answer the question: "_Did this experiment work, and what was the result?_"
 * **Input:** A dictionary of data points (defined by you).
 * **Output:** An `Analysis` object containing the result value and a status flag indicating if the calculation completed successfully.
 
@@ -25,7 +25,7 @@ from PyAres import AresAnalyzerService, AnalysisRequest, Analysis, AresDataType,
 
 def analyze_sample(request: AnalysisRequest) -> Analysis:
     # 1. Extract inputs
-    # 'Growth_Metric' would come from a sensor or previous step
+    # 'Growth_Metric' would come from a sensor
     raw_value = request.inputs.get("Growth_Metric")
 
     if raw_value is None:
