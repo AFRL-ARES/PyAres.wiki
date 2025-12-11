@@ -13,12 +13,29 @@ A Device Service in PyAres has three main responsibilities:
 > PyAres maps the incoming data directly to your function arguments by name. If they do not match, the command will fail.
 
 ## Key Classes
-`AresDeviceService`
-The main wrapper for your device.
+### `AresDeviceService`
+#### Initialization (`__init__`)
+Arguments required to create an instance of the service:
+* `enter_safe_mode_logic`: A callable function that will be executed when the device is instructed to enter safe mode. This logic should put your device in a stable state, for instance telling a furnace to return to ambient temperature.
+* `get_device_state_logic`: A callable function that handles gathering device state information for logging purposes. This function should return a dictionary containing the keys and values that define your devices state.
+* `device_name` (str): The name of your device.
+* `description` (str): A brief description of your device.
+* `version` (str): The version associated with your device implementation.
+* `use_localhost` (bool): An optional value that allows the user to specify whether to host the service on the local network. _Defaults to True._
+* `port` (int): The port that your device service will serve on. _Defaults to port 7100._
+ 
+This service is the main wrapper for your device, giving you the bridge to connect your hardware to ARES.
+
+#### Methods
 * `add_new_command(descriptor, callback)`: Registers a specific action (like `set_voltage`) and links it to a Python function.
 * `add_setting(name, default_value)`: Creates a configuration option (like "Max Voltage") editable in the ARES UI.
+* `start(wait_for_termination)`: Starts your device service and begins listening for requests. 
+    * **If `True` (Default)**: The call **blocks** the main thread, keeping your program running indefinitely. This is necessary for standalone scripts; without it the backgrounds gRPC threads would die as soon as the script finishes.
+    * **If `False`**: The call returns immediately. This allows you to run other code, but it becomes **your responsibility** to keep the program alive (e.g. via a GUI loop or `while` loop).
+* `stop()`: Stops your device service, terminating the connection. 
 
-`DeviceCommandDescriptor`
+### `DeviceCommandDescriptor` <br>
+
 Defines the "Contract" for a command. You must define:
 * **Name & Description:** What the ARES user sees.
 * **Input Schema:** What arguments the command needs (e.g., a number for voltage)
