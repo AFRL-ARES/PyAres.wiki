@@ -40,7 +40,8 @@ PyAres uses a manual registration model to ensure reliability in complex network
 1. **Launch Service** Start your PyAres script (e.g., `python my_device.py`). It will listen on a specific address (e.g. `http://localhost:7800`).
 2. **Register in ARES**
     * Navigate to the **Settings** menu in ARES OS.
-    * Add a new component.
+    * In the Device tab, select "Remote Device".
+    * Press the small "plus" button on the right side of your screen.
     * Input the name and Address (IP and Port) of your running Python service.
 3. **Persistence**: ARES saves this configuration to its database. On subsequent startups, ARES will automatically attempt to reconnect to the registered address and handshake with your Python service to retrieve its capabilities.
 
